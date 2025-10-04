@@ -1,0 +1,374 @@
+/* ==============================================
+  Turkmen Carpets - V7 "Decorative Touch"
+  ==============================================
+  Что было добавлено:
+  1. ДЕКОРАТИВНАЯ РАМКА: На главный экран добавлена рамка,
+     имитирующая окантовку ковра.
+  2. ТЕКСТУРА ФОНА: На фон главного экрана добавлен едва
+     заметный узор, чтобы убрать ощущение плоскости.
+  ==============================================
+*/
+
+:root {
+  /* Светлая палитра */
+  --font-heading: 'Lora', serif;
+  --font-body: 'Montserrat', sans-serif;
+  
+  --primary-color: #B98B59;
+  --primary-hover: #A1794C;
+  --background-main: #FDFBF6;
+  --surface-color: #FFFFFF;
+  --text-primary: #3D352E;
+  --text-secondary: #7A6A5C;
+  --border-color: #EAE0D3;
+
+  --box-shadow-soft: 0 5px 15px rgba(61, 53, 46, 0.08);
+  --box-shadow-lifted: 0 12px 25px rgba(61, 53, 46, 0.12);
+}
+
+body {
+  font-family: var(--font-body);
+  margin: 0;
+  background-color: var(--background-main);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(253, 251, 246, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.8em;
+  font-weight: 700;
+  margin-right: auto;
+  color: var(--text-primary);
+}
+
+.main-nav a {
+  position: relative;
+  font-size: 1.1em;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--primary-color);
+  transition: width 0.4s ease;
+}
+
+.main-nav a:hover, .main-nav a:focus {
+  color: var(--text-primary);
+}
+
+.main-nav a:hover::after, .main-nav a:focus::after {
+  width: 50%;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: 20px;
+}
+
+.header-cart-btn {
+  font-size: 1.1em;
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: transparent;
+  transition: background-color 0.3s, color 0.3s;
+  border: 1px solid var(--primary-color);
+  cursor: pointer;
+}
+
+.header-cart-btn:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+#language-switcher {
+  background: var(--surface-color);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+/* --- ИЗМЕНЕНИЯ ГЛАВНОГО ЭКРАНА --- */
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px;
+  min-height: 70vh; /* Снова немного увеличим высоту */
+  box-sizing: border-box;
+  /* Ковер занимает весь фон секции */
+  background-color: #F5F0E8;
+  background-image: 
+    url('https://turkmenportal.com/images/uploads/images/pubs/2021/may/30/%D1%82%D0%B5%D0%BA%D0%B5.jpg'),
+    linear-gradient(135deg, rgba(185, 139, 89, 0.06) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(185, 139, 89, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(185, 139, 89, 0.06) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(185, 139, 89, 0.06) 25%, #F5F0E8 25%);
+  background-size: cover, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+  background-position: center, 10px 0, 10px 0, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+}
+
+/* Та самая декоративная рамка */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  right: 30px;
+  bottom: 30px;
+  border: 3px double rgba(61, 53, 46, 0.4);
+  pointer-events: none; /* Чтобы рамка не мешала кликать */
+}
+
+.hero::before { display: none; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--background-main); /* Добавляем плашку под текст */
+  padding: 50px 70px;
+  border-radius: 5px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.05);
+}
+
+.hero-text-wrapper {
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  margin-bottom: 40px;
+  border: none;
+}
+
+.hero-text-wrapper h1 {
+  font-size: 4.5em;
+  margin: 0 0 15px 0;
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+.hero-text-wrapper p {
+  font-size: 1.5em;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 600px;
+  text-shadow: none;
+}
+
+.btn, .add-to-cart {
+  color: #fff;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2em;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  background-color: var(--primary-color);
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+  box-shadow: var(--box-shadow-soft);
+  text-decoration: none;
+}
+
+.btn:hover, .add-to-cart:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--box-shadow-lifted);
+  background-color: var(--primary-hover);
+}
+
+.why-us, .catalog, .about, .contacts {
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.why-us h2, .catalog h2, .about h2, .contacts h2 {
+  font-size: 3.2em;
+  margin-bottom: 80px;
+}
+
+.why-us ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.why-us li {
+  padding: 30px 35px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 20px;
+  font-size: 1.2em;
+}
+
+.why-us li, .product {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--box-shadow-soft);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.product {
+  padding: 20px;
+  text-align: center;
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-between; 
+  min-height: 280px; 
+  box-sizing: border-box; 
+}
+
+.product img { display: none; }
+.product h3 { margin: 10px 0; font-size: 1.5em; }
+.price { font-weight: 700; margin: 15px 0; font-size: 1.4em; color: var(--primary-color); }
+.add-to-cart { font-size: 1em; padding: 12px 20px; width: 100%; margin-top: auto; }
+
+
+.why-us li:hover, .product:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--box-shadow-lifted);
+  border-color: var(--primary-color);
+}
+
+footer {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: #F5F0E8;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.animate { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.animate.is-visible { opacity: 1; transform: translateY(0); }
+.burger-menu { display: none; }
+
+.cart-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(61, 53, 46, 0.4); z-index: 200;
+  backdrop-filter: blur(5px);
+  visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s;
+}
+.cart-overlay.is-visible { visibility: visible; opacity: 1; }
+
+.side-cart {
+  position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100%;
+  background: var(--surface-color); box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+  transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex; flex-direction: column;
+  padding: 25px; box-sizing: border-box;
+  border-left: 1px solid var(--border-color);
+}
+.side-cart h2, .side-cart .cart-total-text { color: var(--text-primary); }
+#cart-items li { color: var(--text-primary); border-bottom-color: var(--border-color); }
+.close-cart-btn { color: var(--text-secondary); }
+
+.cart-overlay.is-visible .side-cart { right: 0; }
+.close-cart-btn {
+  position: absolute; top: 15px; right: 20px; font-size: 2rem;
+  background: transparent; border: none; cursor: pointer;
+  transition: color 0.3s;
+}
+.close-cart-btn:hover { color: var(--text-primary); }
+#cart-items { list-style: none; padding: 0; flex-grow: 1; overflow-y: auto; }
+#cart-items li { padding: 15px 5px; border-bottom: 1px solid var(--border-color); font-size: 1.1em; }
+.cart-total-text { font-size: 1.4em; font-weight: bold; text-align: right; margin-top: 20px; }
+
+@media (max-width: 850px) {
+  header { padding: 15px 20px; }
+  .logo { font-size: 1.5em; }
+  .main-nav { display: none; }
+  .header-controls { margin-left: auto; }
+  .hero { padding: 80px 15px; min-height: 50vh;}
+  .hero::after { top: 15px; left: 15px; right: 15px; bottom: 15px; }
+  .hero-content { padding: 30px 20px; }
+  .hero-text-wrapper h1 { font-size: 2.5em; }
+  .hero-text-wrapper p { font-size: 1.1em; }
+  
+  .why-us, .catalog, .about, .contacts { padding: 80px 20px; }
+  .why-us h2, .catalog h2, .about h2, .contacts h2 { font-size: 2.4em; margin-bottom: 60px; }
+  
+  .burger-menu {
+    display: flex; flex-direction: column; justify-content: space-around;
+    width: 2rem; height: 2rem; background: transparent; border: none;
+    cursor: pointer; padding: 0; z-index: 110; margin-left: 15px;
+  }
+  .burger-menu span { width: 2rem; height: 3px; background: var(--text-primary); border-radius: 10px; transition: all 0.3s linear; position: relative; transform-origin: 1px; }
+  
+  .main-nav.is-active {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 30px; background: var(--surface-color); position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh; z-index: 100;
+  }
+  .main-nav.is-active a { font-size: 1.5rem; }
+  .burger-menu.is-active span { background: var(--text-primary); }
+  .burger-menu.is-active span:nth-child(1) { transform: rotate(45deg); }
+  .burger-menu.is-active span:nth-child(2) { opacity: 0; transform: translateX(20px); }
+  .burger-menu.is-active span:nth-child(3) { transform: rotate(-45deg); }
+}
+
+/* Ковер в квадрате позади контента */
+.hero-rug { display: none; }
+
+/* Если нужно — отдельный квадратный вариант можно вернуть позже через псевдоэлемент */
+
+@media (max-width: 850px) {
+  /* уменьшаем padding, сохраняем читаемость текста */
+  .hero { padding: 80px 15px; background-position: center; }
+}

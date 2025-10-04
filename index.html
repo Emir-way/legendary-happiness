@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turkmen Carpets</title>
+  <link rel="stylesheet" href="css/style.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">Turkmen Carpets</div>
+    <nav class="main-nav">
+      <a href="catalog.html" data-translate="catalog">Каталог</a>
+      <a href="#about" data-translate="about">О нас</a>
+      <a href="#why" data-translate="why">Почему мы</a>
+      <a href="#contact" data-translate="contact">Контакты</a>
+    </nav>
+    <div class="header-controls">
+      <button type="button" class="header-cart-btn" aria-label="Открыть корзину">
+        🛒 <span id="header-cart-total">0 ₽</span>
+      </button>
+      <select id="language-switcher">
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+    <button class="burger-menu" aria-label="Открыть меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <section class="hero" id="hero">
+    <img class="hero-rug" src="https://turkmenportal.com/images/uploads/images/pubs/2021/may/30/%D1%82%D0%B5%D0%BA%D0%B5.jpg" alt="Ковер">
+    <div class="hero-content">
+      <h1 data-translate="hero-title" class="animate">Аутентичные туркменские ковры</h1>
+      <p data-translate="hero-sub" class="animate">Ручная работа с традиционными узорами</p>
+      <a href="catalog.html" class="btn animate" data-translate="hero-btn">Перейти в каталог</a>
+    </div>
+  </section>
+  
+  <section class="why-us" id="why">
+    <h2 data-translate="why-title" class="animate">Почему выбирают нас</h2>
+    <ul>
+      <li data-translate="why1" class="animate">🧵 100% ручная работа</li>
+      <li data-translate="why2" class="animate">🎨 Аутентичные туркменские узоры</li>
+      <li data-translate="why3" class="animate">✈️ Доставка по всему миру</li>
+      <li data-translate="why4" class="animate">🌍 Поддержка на русском и английском</li>
+    </ul>
+  </section>
+
+  <section class="about" id="about">
+      <h2 class="animate">О нас</h2>
+      <p class="animate" style="text-align: center; max-width: 700px; margin: auto;">Здесь будет информация о вашей компании, история и миссия.</p>
+  </section>
+
+  <section class="contacts" id="contact">
+      <h2 class="animate">Контакты</h2>
+      <p class="animate" style="text-align: center; max-width: 700px; margin: auto;">Здесь будет ваш адрес, телефон и форма обратной связи.</p>
+  </section>
+
+  <footer>
+    © 2025 Turkmen Carpets
+  </footer>
+  
+  <div class="cart-overlay">
+    <div class="side-cart">
+      <button class="close-cart-btn" aria-label="Закрыть корзину">&times;</button>
+      <h2 data-translate="cart-title">Ваша корзина</h2>
+      <ul id="cart-items"></ul>
+      <p class="cart-total-text"><b data-translate="total">Итого:</b> <span id="cart-total">0 ₽</span></p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
